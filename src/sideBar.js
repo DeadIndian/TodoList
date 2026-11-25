@@ -1,31 +1,31 @@
 import titleImg from "../assets/title.png";
-import { createProject } from "./core.js";
 import brush from "../assets/brush.png";
 import addBtn from "../assets/addBtn.png";
+import { getAllProjects } from "./core.js";
 
-const leftBar = document.createElement("div");
-leftBar.id = "leftBar";
+const sideBar = document.getElementById("sideBar");
 
-const lTitle = document.createElement("img");
-lTitle.src = titleImg;
-lTitle.style.maxWidth = "100%";
-// lTitle.style.maxHeight = "50%";
+const listProjects = document.createElement("div");
+reloadSideBar();
+sideBar.appendChild(listProjects);
 
 const addProject = document.createElement("button");
 addProject.className = "addProjectButton";
 addProject.textContent = "Add Project";
 addProject.style.backgroundImage = `url("${addBtn}")`;
-addProject.onclick = () => createProject();
+// addProject.onclick = () => createProject();
 
 function highLight(a) {
 	a.style.backgroundImage = `url("${brush}")`;
 	console.log(brush);
 }
 
-function displayProjects(list) {
-	const listProjects = document.createElement("div");
+sideBar.appendChild(addProject);
+
+function reloadSideBar() {
+	listProjects.innerHTML = "";
 	let i = 0;
-	list.forEach((element) => {
+	getAllProjects().forEach((element) => {
 		const project = document.createElement("button");
 		project.textContent = element.name;
 		project.className = "projectButton";
@@ -36,11 +36,6 @@ function displayProjects(list) {
 		}
 		listProjects.appendChild(project);
 	});
-	leftBar.insertBefore(listProjects, addProject);
 }
 
-leftBar.appendChild(lTitle);
-
-leftBar.appendChild(addProject);
-
-export { leftBar, displayProjects };
+export { sideBar, reloadSideBar };

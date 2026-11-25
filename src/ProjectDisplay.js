@@ -1,24 +1,24 @@
 const ProjectDisplay = document.createElement("div");
 ProjectDisplay.className = "pDisplay";
 
-const listToDos = document.createElement("div");
-listToDos.id = "Project";
-
 function updateScreen(Projects) {
 	Projects.forEach((element) => {
 		const pTitle = document.createElement("h1");
 		pTitle.textContent = element.name;
-		const pDesc = document.createElement("h1");
+		const pDesc = document.createElement("h2");
 		pDesc.textContent = element.desc;
 		ProjectDisplay.appendChild(pTitle);
 		ProjectDisplay.appendChild(pDesc);
+		console.log(displayToDos(element.ToDos));
+		ProjectDisplay.appendChild(displayToDos(element.ToDos));
 	});
 }
 
 function displayToDos(list) {
+	const listToDos = document.createElement("div");
+	listToDos.id = "Project";
 	list.forEach((element) => {
 		const ToDo = document.createElement("div");
-
 		const title = document.createElement("h1");
 		const desc = document.createElement("p");
 		const checkBox = document.createElement("INPUT");
@@ -29,10 +29,10 @@ function displayToDos(list) {
 		ToDo.appendChild(title);
 		ToDo.appendChild(desc);
 		ToDo.appendChild(checkBox);
-
 		listToDos.appendChild(ToDo);
-		ProjectDisplay.appendChild(listToDos);
 	});
+	console.log(listToDos);
+	return listToDos;
 }
 
 export { ProjectDisplay, updateScreen };
