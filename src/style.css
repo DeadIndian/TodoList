@@ -16,6 +16,7 @@ body {
 
 #sideBar {
 	box-sizing: border-box;
+	grid-template-rows: auto 1fr auto;
 	padding: 1%;
 	height: 100%;
 	width: 20%;

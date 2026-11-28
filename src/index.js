@@ -7,11 +7,9 @@ const bg = document.getElementById("bg");
 bg.appendChild(sideBar);
 
 window.newProject = function () {
-	console.log("hii");
 	const name = document.getElementById("NewProjectName");
 	const desc = document.getElementById("NewProjectDesc");
 	createProject(name.value, desc.value);
-	console.log(getAllProjects());
 	reloadSideBar();
 };
 

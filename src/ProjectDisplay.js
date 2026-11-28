@@ -1,3 +1,5 @@
+import { toggleToDo } from "./core.js";
+
 const ProjectDisplay = document.createElement("div");
 ProjectDisplay.className = "pDisplay";
 
@@ -9,8 +11,13 @@ function updateScreen(Projects) {
 		pDesc.textContent = element.desc;
 		ProjectDisplay.appendChild(pTitle);
 		ProjectDisplay.appendChild(pDesc);
-		console.log(displayToDos(element.ToDos));
 		ProjectDisplay.appendChild(displayToDos(element.ToDos));
+
+		const newToDo = document.createElement("button");
+		newToDo.onclick = () => {
+			document.querySelector(".newToDoForm").showModal();
+		};
+		ProjectDisplay.appendChild(newToDo);
 	});
 }
 
@@ -26,12 +33,12 @@ function displayToDos(list) {
 		title.textContent = element.title;
 		desc.textContent = element.desc;
 		checkBox.checked = false;
+		checkBox.onchange = () => toggleToDo(element.id);
 		ToDo.appendChild(title);
 		ToDo.appendChild(desc);
 		ToDo.appendChild(checkBox);
 		listToDos.appendChild(ToDo);
 	});
-	console.log(listToDos);
 	return listToDos;
 }
 

@@ -1,10 +1,12 @@
 class ToDo {
 	static counter = 0;
+	static listToDos = [];
 	constructor(title, desc) {
 		this.id = ++ToDo.counter;
 		this.title = title;
 		this.desc = desc;
 		this.isComplete = false;
+		ToDo.listToDos.push(this);
 	}
 }
 
@@ -56,10 +58,10 @@ function getAllProjects() {
 	return a;
 }
 
-function toggleToDo(Project, id) {
-	Project.getToDos().forEach((element) => {
-		if (element.id === id) {
-			element.isComplete = !element.isComplete;
+function toggleToDo(id) {
+	ToDo.listToDos.forEach((todo) => {
+		if (todo.id == id) {
+			todo.isComplete = !todo.isComplete;
 		}
 	});
 }

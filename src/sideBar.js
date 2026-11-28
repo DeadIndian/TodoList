@@ -4,6 +4,7 @@ import addBtn from "../assets/addBtn.png";
 import { getAllProjects } from "./core.js";
 
 const sideBar = document.getElementById("sideBar");
+let curProject;
 
 const listProjects = document.createElement("div");
 listProjects.id = "listProjects";
@@ -17,12 +18,12 @@ addProject.onclick = () => {
 	document.querySelector(".newProjectForm").showModal();
 };
 addProject.style.backgroundImage = `url("${addBtn}")`;
-// addProject.onclick = () => createProject();
 
 function highLight(a) {
 	document.querySelectorAll(".projectButton").forEach((element) => {
 		element.style.backgroundImage = "";
 	});
+	curProject = a;
 	a.style.backgroundImage = `url("${brush}")`;
 }
 
