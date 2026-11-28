@@ -9,10 +9,30 @@
 		<div id="sideBar">
 			<img src="../assets/title.png" alt="ZOM100" style="max-width: 100%" />
 		</div>
-		<div class="popup" hidden>
-			<h1 class="ph"></h1>
-			<p class="pdes"></p>
-			<button onclick="closePopup()"></button>
+		<div id="popup" hidden>
+			<h1>New Project</h1>
+			<button id="okbtn">Save</button>
 		</div>
+		<dialog id="popup" class="newProjectForm" close>
+			<p class="hed">Add a new Project</p>
+			<form method="dialog">
+				<label for="NewProjectName"
+					>Project Name :
+					<input
+						type="text"
+						id="NewProjectName"
+						placeholder="My New Project"
+						required
+				/></label>
+				<label for="NewProjectDesc"
+					>Project Description:
+					<input
+						type="text"
+						id="NewProjectDesc"
+						placeholder="A project for managing ...."
+				/></label>
+				<button id="okbtn" onclick="newProject()">OK</button>
+			</form>
+		</dialog>
 	</body>
 </html>

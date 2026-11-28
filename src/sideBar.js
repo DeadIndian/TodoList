@@ -6,18 +6,24 @@ import { getAllProjects } from "./core.js";
 const sideBar = document.getElementById("sideBar");
 
 const listProjects = document.createElement("div");
+listProjects.id = "listProjects";
 reloadSideBar();
 sideBar.appendChild(listProjects);
 
 const addProject = document.createElement("button");
 addProject.className = "addProjectButton";
 addProject.textContent = "Add Project";
+addProject.onclick = () => {
+	document.querySelector(".newProjectForm").showModal();
+};
 addProject.style.backgroundImage = `url("${addBtn}")`;
 // addProject.onclick = () => createProject();
 
 function highLight(a) {
+	document.querySelectorAll(".projectButton").forEach((element) => {
+		element.style.backgroundImage = "";
+	});
 	a.style.backgroundImage = `url("${brush}")`;
-	console.log(brush);
 }
 
 sideBar.appendChild(addProject);
