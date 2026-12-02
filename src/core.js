@@ -1,11 +1,11 @@
 class ToDo {
 	static counter = 0;
 	static listToDos = [];
-	constructor(title, desc) {
+	constructor(title, desc, isComplete) {
 		this.id = ++ToDo.counter;
 		this.title = title;
 		this.desc = desc;
-		this.isComplete = false;
+		this.isComplete = isComplete || false;
 		ToDo.listToDos.push(this);
 	}
 }
@@ -19,8 +19,8 @@ class Project {
 		Project.list.push(this);
 	}
 
-	createToDo(title, desc, dueDate) {
-		const newToDo = new ToDo(title, desc, dueDate);
+	createToDo(title, desc, isComplete, dueDate) {
+		const newToDo = new ToDo(title, desc, isComplete, dueDate);
 		this.todos.push(newToDo);
 		return newToDo.id;
 	}
@@ -46,16 +46,8 @@ function createProject(name, desc) {
 }
 
 function getAllProjects() {
-	let a = [];
-	Project.list.forEach((element) => {
-		let el = {
-			name: element.name,
-			desc: element.desc,
-			ToDos: element.todos,
-		};
-		a.push(el);
-	});
-	return a;
+	console.log(Project.list);
+	return Project.list;
 }
 
 function toggleToDo(id) {

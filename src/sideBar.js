@@ -23,7 +23,6 @@ function highLight(a) {
 	document.querySelectorAll(".projectButton").forEach((element) => {
 		element.style.backgroundImage = "";
 	});
-	curProject = a;
 	a.style.backgroundImage = `url("${brush}")`;
 }
 
@@ -38,6 +37,7 @@ function reloadSideBar() {
 		project.className = "projectButton";
 		project.onclick = () => highLight(project);
 		if (i === 0) {
+			curProject = element;
 			highLight(project);
 			i++;
 		}
@@ -45,4 +45,8 @@ function reloadSideBar() {
 	});
 }
 
-export { sideBar, reloadSideBar };
+function getCurrentProject() {
+	return curProject;
+}
+
+export { sideBar, reloadSideBar, getCurrentProject };

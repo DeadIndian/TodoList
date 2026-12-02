@@ -34,16 +34,16 @@ body {
 }
 
 .projectButton {
-	align-self: start;
 	background: none;
 	border: none;
 	margin: 0;
 	padding: 0;
 	cursor: pointer;
-	background-size: 100% auto;
+	background-size: contain;
 	background-repeat: no-repeat;
 	background-position: center;
 	width: 100%;
+	min-height: 3em;
 }
 
 .addProjectButton {
@@ -55,7 +55,9 @@ body {
 	cursor: pointer;
 	text-align: center;
 	width: 100%;
-	background-size: 40% auto;
+	min-height: 4em;
+	min-width: 20em;
+	background-size: contain;
 	background-repeat: no-repeat;
 	background-position: center;
 }
